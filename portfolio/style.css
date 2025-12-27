@@ -1,0 +1,230 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: #6a1b2d; /* maroon */
+    padding: 15px 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: auto;
+    flex-wrap: wrap; /* fixed for small screens */
+}
+
+.logo {
+    color: #fff8e1; /* light gold */
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: #f5f5f5;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #fbe9e7;
+}
+
+/* ===== HOME ===== */
+.home {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at top left, #fbe9e7, transparent 40%),
+        radial-gradient(circle at bottom right, #f8bbd0, transparent 40%),
+        #fafafa;
+}
+
+.home h1 {
+    font-size: 2.5rem;
+    color: #4a0f1f;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #6a1b2d;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background: #8e2430;
+}
+
+/* ===== SECTIONS ===== */
+section {
+    padding: 60px 10%;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #4a0f1f;
+}
+
+/* ===== ABOUT ===== */
+.about {
+    background: #f3e5ab; /* soft gold */
+    border-radius: 25px;
+    padding: 30px;
+}
+
+.about-content {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap; /* fixed for responsiveness */
+}
+
+.about img {
+    width: 200px;
+    border-radius: 50%;
+}
+
+/* ===== SKILLS ===== */
+.skills {
+    background: linear-gradient(135deg, #fbe9e7, #f8bbd0);
+    border-radius: 25px;
+    padding: 30px;
+}
+
+.skills-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap; /* fixed for responsiveness */
+}
+
+.skill-card {
+    background: #8e2430; /* dark maroon */
+    color: #fff;
+    padding: 20px;
+    width: 250px;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card ul {
+    margin-top: 10px;
+}
+
+/* ===== PROJECTS ===== */
+.projects {
+    background: #f5f5f5;
+    border-radius: 25px;
+    padding: 30px;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    background: #8e2430;
+    color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ===== CONTACT ===== */
+.contact form {
+    max-width: 400px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact input,
+.contact textarea {
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.contact button {
+    background: #6a1b2d;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.contact button:hover {
+    background: #8e2430;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: #6a1b2d;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .skills-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links li {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+}
+
+/* ===== HOVER EFFECTS ===== */
+.skill-card:hover,
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Music Player UI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(160deg, #121212, #1db954);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player {
+  width: 340px;
+  background: #181818;
+  border-radius: 18px;
+  padding: 20px;
+  color: #fff;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.album img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.song-info {
+  text-align: center;
+}
+
+.song-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.artist-name {
+  font-size: 14px;
+  color: #b3b3b3;
+}
+
+/* Lyrics */
+.lyrics-box {
+  margin-top: 15px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lyric {
+  position: absolute;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.6s ease;
+  font-size: 15px;
+  color: #1db954;
+}
+
+.lyric.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Progress */
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.time {
+  font-size: 11px;
+  color: #aaa;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 4px;
+  background: #404040;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: #1db954;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.controls .play {
+  background: #1db954;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  color: #000;
+  font-size: 26px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="player">
+
+  <div class="album">
+    <img src="ordinaryperson.jpg" alt="Album Art">
+  </div>
+
+  <div class="song-info">
+    <div class="song-name">Ordinary Person</div>
+    <div class="artist-name">Anirudh Ravichander</div>
+  </div>
+
+  <!-- Lyrics -->
+  <div class="lyrics-box">
+    <div class="lyric active">I'm just an ordinary person</div>
+    <div class="lyric">Trying to make my way in this world</div>
+    <div class="lyric">Nothing special, nothing fancy</div>
+    <div class="lyric">Just a heart that beats for you</div>
+  </div>
+
+  <div class="progress-container">
+    <span class="time" id="currentTime">0:00</span>
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+    <span class="time">3:20</span>
+  </div>
+
+  <div class="controls">
+    <button>⏮</button>
+    <button class="play" id="playBtn">⏸</button>
+    <button>⏭</button>
+  </div>
+
+</div>
+
+<script>
+const playBtn = document.getElementById("playBtn");
+const progress = document.getElementById("progress");
+const currentTimeEl = document.getElementById("currentTime");
+const lyrics = document.querySelectorAll(".lyric");
+
+const SONG_DURATION = 200; // seconds (3:20)
+let currentTime = 0;
+let isPlaying = true;
+let songTimer, lyricTimer;
+let lyricIndex = 0;
+
+function formatTime(sec) {
+  let m = Math.floor(sec / 60);
+  let s = sec % 60;
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+function startSong() {
+  songTimer = setInterval(() => {
+    currentTime++;
+    currentTimeEl.textContent = formatTime(currentTime);
+    progress.style.width = (currentTime / SONG_DURATION) * 100 + "%";
+
+    if (currentTime >= SONG_DURATION) {
+      resetSong();
+    }
+  }, 1000);
+
+  lyricTimer = setInterval(() => {
+    lyrics.forEach(l => l.classList.remove("active"));
+    lyricIndex = (lyricIndex + 1) % lyrics.length;
+    lyrics[lyricIndex].classList.add("active");
+  }, 4000);
+}
+
+function pauseSong() {
+  clearInterval(songTimer);
+  clearInterval(lyricTimer);
+}
+
+function resetSong() {
+  pauseSong();
+  currentTime = 0;
+  lyricIndex = 0;
+  progress.style.width = "0%";
+  currentTimeEl.textContent = "0:00";
+  lyrics.forEach(l => l.classList.remove("active"));
+  lyrics[0].classList.add("active");
+  startSong();
+}
+
+startSong();
+
+playBtn.addEventListener("click", () => {
+  isPlaying = !isPlaying;
+
+  if (isPlaying) {
+    playBtn.textContent = "⏸";
+    startSong();
+  } else {
+    playBtn.textContent = "▶";
+    pauseSong();
+  }
+});
+</script>
+
+</body>
+</html>
